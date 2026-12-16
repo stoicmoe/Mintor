@@ -1,0 +1,47 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.Master.cs" Inherits="Mintor.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Mintor</title>
+    <link rel="icon" type="image/svg+xml" href="~/Content/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link href="~/Content/Site.css" rel="stylesheet" />
+</head>
+<body class="<%= CurrentUser.IsSignedIn ? "app" : "guest" %>">
+    <div class="glow"></div>
+    <form id="form1" runat="server">
+        <asp:Panel ID="pnlSide" runat="server" CssClass="side" Visible="false">
+            <asp:HyperLink ID="lnkBrandSide" runat="server" CssClass="brand" NavigateUrl="~/Default.aspx"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path class="stem" d="M16 25.5V14"/><path class="leaf leaf-l" d="M16 18.5c-5.2 0-8.2-3-8.2-8.2 5.2 0 8.2 3 8.2 8.2z"/><path class="leaf leaf-r" d="M16 14.5c0-4.6 2.8-7.6 7.8-7.6 0 4.6-2.8 7.6-7.8 7.6z"/></svg></span><span>Min<b>tor</b></span></asp:HyperLink>
+            <nav class="nav"><asp:PlaceHolder ID="phMenu" runat="server" /></nav>
+            <div class="me">
+                <a class="avatar" href="<%: ResolveUrl("~/Account/MyAccount.aspx") %>" title="Change your picture"><asp:Image ID="imgAvatar" runat="server" AlternateText="" Visible="false" /><asp:Literal ID="litInitials" runat="server" Mode="Encode" /></a>
+                <div class="me-text">
+                    <strong><asp:Literal ID="litName" runat="server" Mode="Encode" /></strong>
+                    <small><asp:Literal ID="litRole" runat="server" Mode="Encode" /></small>
+                </div>
+            </div>
+            <asp:LinkButton ID="btnSwitch" runat="server" CssClass="side-btn" Visible="false" CausesValidation="false" OnClick="btnSwitch_Click" />
+            <asp:LinkButton ID="btnLogout" runat="server" CssClass="side-btn" Text="Log out" CausesValidation="false" OnClick="btnLogout_Click" />
+        </asp:Panel>
+
+        <asp:Panel ID="pnlTop" runat="server" CssClass="top">
+            <asp:HyperLink ID="lnkBrand" runat="server" CssClass="brand" NavigateUrl="~/Default.aspx"><span class="logo"><svg viewBox="0 0 32 32" fill="none" aria-hidden="true"><path class="stem" d="M16 25.5V14"/><path class="leaf leaf-l" d="M16 18.5c-5.2 0-8.2-3-8.2-8.2 5.2 0 8.2 3 8.2 8.2z"/><path class="leaf leaf-r" d="M16 14.5c0-4.6 2.8-7.6 7.8-7.6 0 4.6-2.8 7.6-7.8 7.6z"/></svg></span><span>Min<b>tor</b></span></asp:HyperLink>
+            <div class="top-links">
+                <asp:HyperLink runat="server" NavigateUrl="~/Account/Login.aspx" Text="Log in" />
+                <asp:HyperLink runat="server" CssClass="button small" NavigateUrl="~/Account/Register.aspx" Text="Register" />
+            </div>
+        </asp:Panel>
+
+        <main class="content">
+            <asp:Panel ID="pnlBanner" runat="server" Visible="false" EnableViewState="false" role="status">
+                <asp:Label ID="lblBanner" runat="server" EnableViewState="false" />
+            </asp:Panel>
+            <asp:ContentPlaceHolder ID="MainContent" runat="server" />
+        </main>
+    </form>
+</body>
+</html>

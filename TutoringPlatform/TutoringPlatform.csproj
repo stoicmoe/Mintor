@@ -1,0 +1,506 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="15.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <Import Project="$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props" Condition="Exists('$(MSBuildExtensionsPath)\$(MSBuildToolsVersion)\Microsoft.Common.props')" />
+  <PropertyGroup>
+    <Configuration Condition=" '$(Configuration)' == '' ">Debug</Configuration>
+    <Platform Condition=" '$(Platform)' == '' ">AnyCPU</Platform>
+    <ProductVersion>
+    </ProductVersion>
+    <SchemaVersion>2.0</SchemaVersion>
+    <ProjectGuid>{5E2C7B1A-3D4F-4A8B-9C6E-2F1A0B7D9E31}</ProjectGuid>
+    <ProjectTypeGuids>{349c5851-65df-11da-9384-00065b846f21};{fae04ec0-301f-11d3-bf4b-00c04f79efbc}</ProjectTypeGuids>
+    <OutputType>Library</OutputType>
+    <AppDesignerFolder>Properties</AppDesignerFolder>
+    <RootNamespace>Mintor</RootNamespace>
+    <AssemblyName>TutoringPlatform</AssemblyName>
+    <TargetFrameworkVersion>v4.8</TargetFrameworkVersion>
+    <LangVersion>7.3</LangVersion>
+    <UseIISExpress>true</UseIISExpress>
+    <Use64BitIISExpress />
+    <IISExpressSSLPort />
+    <IISExpressAnonymousAuthentication />
+    <IISExpressWindowsAuthentication />
+    <IISExpressUseClassicPipelineMode />
+    <UseGlobalApplicationHostFile />
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Debug|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>full</DebugType>
+    <Optimize>false</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>DEBUG;TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <PropertyGroup Condition=" '$(Configuration)|$(Platform)' == 'Release|AnyCPU' ">
+    <DebugSymbols>true</DebugSymbols>
+    <DebugType>pdbonly</DebugType>
+    <Optimize>true</Optimize>
+    <OutputPath>bin\</OutputPath>
+    <DefineConstants>TRACE</DefineConstants>
+    <ErrorReport>prompt</ErrorReport>
+    <WarningLevel>4</WarningLevel>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="Microsoft.CSharp" />
+    <Reference Include="System" />
+    <Reference Include="System.Configuration" />
+    <Reference Include="System.Core" />
+    <Reference Include="System.Data" />
+    <Reference Include="System.Data.DataSetExtensions" />
+    <Reference Include="System.Drawing" />
+    <Reference Include="System.Web" />
+    <Reference Include="System.Web.Extensions" />
+    <Reference Include="System.Xml" />
+    <Reference Include="System.Xml.Linq" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="Account\Login.aspx" />
+    <Content Include="Account\MyAccount.aspx" />
+    <Content Include="Account\RegisterStudent.aspx" />
+    <Content Include="Account\RegisterTutor.aspx" />
+    <Content Include="App_Data\uploads\seed\nour_certificate.pdf" />
+    <Content Include="App_Data\uploads\seed\nour_id.pdf" />
+    <Content Include="App_Data\uploads\seed\omar_cert.pdf" />
+    <Content Include="Content\Site.css" />
+    <Content Include="Default.aspx" />
+    <Content Include="Error.aspx" />
+    <Content Include="Shared\ConfirmStep.ascx" />
+    <Content Include="Shared\DocumentFile.ashx" />
+    <Content Include="Shared\Avatar.ashx" />
+    <Content Include="Shared\DocumentUpload.ascx" />
+    <Content Include="Shared\MyDisputes.aspx" />
+    <Content Include="Shared\RaiseDispute.aspx" />
+    <Content Include="Shared\RatingSummary.ascx" />
+    <Content Include="Site.Master" />
+    <Content Include="Staff\CourseCatalog.aspx" />
+    <Content Include="Staff\CreateStaff.aspx" />
+    <Content Include="Staff\Dashboard.ascx" />
+    <Content Include="Staff\DisputeDetails.aspx" />
+    <Content Include="Staff\Home.aspx" />
+    <Content Include="Staff\MyDisputes.aspx" />
+    <Content Include="Staff\PendingDocuments.aspx" />
+    <Content Include="Staff\RevenueReport.aspx" />
+    <Content Include="Staff\TeachingRequests.aspx" />
+    <Content Include="Staff\TeamWorkload.aspx" />
+    <Content Include="Staff\TimeOffRequests.aspx" />
+    <Content Include="Staff\TutorsAndCourses.aspx" />
+    <Content Include="Staff\Users.aspx" />
+    <Content Include="Staff\ManageUsers.aspx" />
+    <Content Include="Account\Register.aspx" />
+    <Content Include="Content\logo.svg" />
+    <Content Include="Student\BookSession.aspx" />
+    <Content Include="Student\Courses.aspx" />
+    <Content Include="Student\FindTutor.aspx" />
+    <Content Include="Student\Home.aspx" />
+    <Content Include="Student\MyLearning.aspx" />
+    <Content Include="Student\PastSessions.aspx" />
+    <Content Include="Student\PeerTutor.aspx" />
+    <Content Include="Student\SessionFeedback.aspx" />
+    <Content Include="Student\TutorPage.aspx" />
+    <Content Include="Student\UpcomingSessions.aspx" />
+    <Content Include="Student\Wallet.aspx" />
+    <Content Include="Tutor\CancelSession.aspx" />
+    <Content Include="Tutor\CreateSession.aspx" />
+    <Content Include="Tutor\Home.aspx" />
+    <Content Include="Tutor\MyAvailability.aspx" />
+    <Content Include="Tutor\MyDocuments.aspx" />
+    <Content Include="Tutor\MySchedule.aspx" />
+    <Content Include="Tutor\MyStudents.aspx" />
+    <Content Include="Tutor\Performance.aspx" />
+    <Content Include="Tutor\RunSession.aspx" />
+    <Content Include="Tutor\TeachingCourses.aspx" />
+    <Content Include="Tutor\TimeOff.aspx" />
+    <Content Include="Web.config" />
+  </ItemGroup>
+  <ItemGroup>
+    <Compile Include="Account\Login.aspx.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\Login.aspx.designer.cs">
+      <DependentUpon>Login.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\MyAccount.aspx.cs">
+      <DependentUpon>MyAccount.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\MyAccount.aspx.designer.cs">
+      <DependentUpon>MyAccount.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\RegisterStudent.aspx.cs">
+      <DependentUpon>RegisterStudent.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\RegisterStudent.aspx.designer.cs">
+      <DependentUpon>RegisterStudent.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Account\RegisterTutor.aspx.cs">
+      <DependentUpon>RegisterTutor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Account\RegisterTutor.aspx.designer.cs">
+      <DependentUpon>RegisterTutor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Core\AppPage.cs" />
+    <Compile Include="Core\Check.cs" />
+    <Compile Include="Core\CurrentUser.cs" />
+    <Compile Include="Core\Db.cs" />
+    <Compile Include="Core\DbResult.cs" />
+    <Compile Include="Core\ErrorMap.cs" />
+    <Compile Include="Core\ErrorMap.Accounts.cs" />
+    <Compile Include="Core\ErrorMap.Verification.cs" />
+    <Compile Include="Core\ErrorMap.Disputes.cs" />
+    <Compile Include="Core\ErrorMap.TutorScheduling.cs" />
+    <Compile Include="Core\ErrorMap.StudentLearning.cs" />
+    <Compile Include="Core\GuardedPages.cs" />
+    <Compile Include="Core\SiteMenu.cs" />
+    <Compile Include="Default.aspx.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Default.aspx.designer.cs">
+      <DependentUpon>Default.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Error.aspx.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Error.aspx.designer.cs">
+      <DependentUpon>Error.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="Shared\ConfirmStep.ascx.cs">
+      <DependentUpon>ConfirmStep.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\ConfirmStep.ascx.designer.cs">
+      <DependentUpon>ConfirmStep.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Core\ProfilePicture.cs" />
+    <Compile Include="Shared\Avatar.ashx.cs">
+      <DependentUpon>Avatar.ashx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\DocumentFile.ashx.cs">
+      <DependentUpon>DocumentFile.ashx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\DocumentUpload.ascx.cs">
+      <DependentUpon>DocumentUpload.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\DocumentUpload.ascx.designer.cs">
+      <DependentUpon>DocumentUpload.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\MyDisputes.aspx.cs">
+      <DependentUpon>MyDisputes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\MyDisputes.aspx.designer.cs">
+      <DependentUpon>MyDisputes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\RaiseDispute.aspx.cs">
+      <DependentUpon>RaiseDispute.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\RaiseDispute.aspx.designer.cs">
+      <DependentUpon>RaiseDispute.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Shared\RatingSummary.ascx.cs">
+      <DependentUpon>RatingSummary.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Shared\RatingSummary.ascx.designer.cs">
+      <DependentUpon>RatingSummary.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Site.Master.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Site.Master.designer.cs">
+      <DependentUpon>Site.Master</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\CourseCatalog.aspx.cs">
+      <DependentUpon>CourseCatalog.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\CourseCatalog.aspx.designer.cs">
+      <DependentUpon>CourseCatalog.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\CreateStaff.aspx.cs">
+      <DependentUpon>CreateStaff.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\CreateStaff.aspx.designer.cs">
+      <DependentUpon>CreateStaff.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\Dashboard.ascx.cs">
+      <DependentUpon>Dashboard.ascx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\Dashboard.ascx.designer.cs">
+      <DependentUpon>Dashboard.ascx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\DisputeDetails.aspx.cs">
+      <DependentUpon>DisputeDetails.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\DisputeDetails.aspx.designer.cs">
+      <DependentUpon>DisputeDetails.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\MyDisputes.aspx.cs">
+      <DependentUpon>MyDisputes.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\MyDisputes.aspx.designer.cs">
+      <DependentUpon>MyDisputes.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\PendingDocuments.aspx.cs">
+      <DependentUpon>PendingDocuments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\PendingDocuments.aspx.designer.cs">
+      <DependentUpon>PendingDocuments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\RevenueReport.aspx.cs">
+      <DependentUpon>RevenueReport.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\RevenueReport.aspx.designer.cs">
+      <DependentUpon>RevenueReport.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\TeachingRequests.aspx.cs">
+      <DependentUpon>TeachingRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\TeachingRequests.aspx.designer.cs">
+      <DependentUpon>TeachingRequests.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\TeamWorkload.aspx.cs">
+      <DependentUpon>TeamWorkload.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\TeamWorkload.aspx.designer.cs">
+      <DependentUpon>TeamWorkload.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\TimeOffRequests.aspx.cs">
+      <DependentUpon>TimeOffRequests.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\TimeOffRequests.aspx.designer.cs">
+      <DependentUpon>TimeOffRequests.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\TutorsAndCourses.aspx.cs">
+      <DependentUpon>TutorsAndCourses.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\TutorsAndCourses.aspx.designer.cs">
+      <DependentUpon>TutorsAndCourses.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\Users.aspx.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\Users.aspx.designer.cs">
+      <DependentUpon>Users.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Staff\ManageUsers.aspx.cs">
+      <DependentUpon>ManageUsers.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Staff\ManageUsers.aspx.designer.cs">
+      <DependentUpon>ManageUsers.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\BookSession.aspx.cs">
+      <DependentUpon>BookSession.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\BookSession.aspx.designer.cs">
+      <DependentUpon>BookSession.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Courses.aspx.cs">
+      <DependentUpon>Courses.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Courses.aspx.designer.cs">
+      <DependentUpon>Courses.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\FindTutor.aspx.cs">
+      <DependentUpon>FindTutor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\FindTutor.aspx.designer.cs">
+      <DependentUpon>FindTutor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\MyLearning.aspx.cs">
+      <DependentUpon>MyLearning.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\MyLearning.aspx.designer.cs">
+      <DependentUpon>MyLearning.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\PastSessions.aspx.cs">
+      <DependentUpon>PastSessions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\PastSessions.aspx.designer.cs">
+      <DependentUpon>PastSessions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\PeerTutor.aspx.cs">
+      <DependentUpon>PeerTutor.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\PeerTutor.aspx.designer.cs">
+      <DependentUpon>PeerTutor.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\SessionFeedback.aspx.cs">
+      <DependentUpon>SessionFeedback.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\SessionFeedback.aspx.designer.cs">
+      <DependentUpon>SessionFeedback.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\TutorPage.aspx.cs">
+      <DependentUpon>TutorPage.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\TutorPage.aspx.designer.cs">
+      <DependentUpon>TutorPage.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\UpcomingSessions.aspx.cs">
+      <DependentUpon>UpcomingSessions.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\UpcomingSessions.aspx.designer.cs">
+      <DependentUpon>UpcomingSessions.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Student\Wallet.aspx.cs">
+      <DependentUpon>Wallet.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Student\Wallet.aspx.designer.cs">
+      <DependentUpon>Wallet.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\CancelSession.aspx.cs">
+      <DependentUpon>CancelSession.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\CancelSession.aspx.designer.cs">
+      <DependentUpon>CancelSession.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\CreateSession.aspx.cs">
+      <DependentUpon>CreateSession.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\CreateSession.aspx.designer.cs">
+      <DependentUpon>CreateSession.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\Home.aspx.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\Home.aspx.designer.cs">
+      <DependentUpon>Home.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\MyAvailability.aspx.cs">
+      <DependentUpon>MyAvailability.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\MyAvailability.aspx.designer.cs">
+      <DependentUpon>MyAvailability.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\MyDocuments.aspx.cs">
+      <DependentUpon>MyDocuments.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\MyDocuments.aspx.designer.cs">
+      <DependentUpon>MyDocuments.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\MySchedule.aspx.cs">
+      <DependentUpon>MySchedule.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\MySchedule.aspx.designer.cs">
+      <DependentUpon>MySchedule.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\MyStudents.aspx.cs">
+      <DependentUpon>MyStudents.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\MyStudents.aspx.designer.cs">
+      <DependentUpon>MyStudents.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\Performance.aspx.cs">
+      <DependentUpon>Performance.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\Performance.aspx.designer.cs">
+      <DependentUpon>Performance.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\RunSession.aspx.cs">
+      <DependentUpon>RunSession.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\RunSession.aspx.designer.cs">
+      <DependentUpon>RunSession.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\TeachingCourses.aspx.cs">
+      <DependentUpon>TeachingCourses.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\TeachingCourses.aspx.designer.cs">
+      <DependentUpon>TeachingCourses.aspx</DependentUpon>
+    </Compile>
+    <Compile Include="Tutor\TimeOff.aspx.cs">
+      <DependentUpon>TimeOff.aspx</DependentUpon>
+      <SubType>ASPXCodeBehind</SubType>
+    </Compile>
+    <Compile Include="Tutor\TimeOff.aspx.designer.cs">
+      <DependentUpon>TimeOff.aspx</DependentUpon>
+    </Compile>
+  </ItemGroup>
+
+  <ItemGroup>
+    <Folder Include="App_Data\" />
+  </ItemGroup>
+  <PropertyGroup>
+    <VisualStudioVersion Condition="'$(VisualStudioVersion)' == ''">10.0</VisualStudioVersion>
+    <VSToolsPath Condition="'$(VSToolsPath)' == ''">$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)</VSToolsPath>
+  </PropertyGroup>
+  <Import Project="$(MSBuildBinPath)\Microsoft.CSharp.targets" />
+  <Import Project="$(VSToolsPath)\WebApplications\Microsoft.WebApplication.targets" Condition="'$(VSToolsPath)' != ''" />
+  <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v10.0\WebApplications\Microsoft.WebApplication.targets" Condition="false" />
+  <ProjectExtensions>
+    <VisualStudio>
+      <FlavorProperties GUID="{349c5851-65df-11da-9384-00065b846f21}">
+        <WebProjectProperties>
+          <UseIIS>True</UseIIS>
+          <AutoAssignPort>True</AutoAssignPort>
+          <DevelopmentServerPort>51414</DevelopmentServerPort>
+          <DevelopmentServerVPath>/</DevelopmentServerVPath>
+          <IISUrl>http://localhost:51414/</IISUrl>
+          <NTLMAuthentication>False</NTLMAuthentication>
+          <UseCustomServer>False</UseCustomServer>
+          <CustomServerUrl>
+          </CustomServerUrl>
+          <SaveServerSettingsInUserFile>False</SaveServerSettingsInUserFile>
+        </WebProjectProperties>
+      </FlavorProperties>
+    </VisualStudio>
+  </ProjectExtensions>
+</Project>

@@ -1,0 +1,9 @@
+* text=auto
+*.cs     text diff=csharp
+*.aspx   text
+*.master text
+*.sln    text eol=crlf
+*.csproj text eol=crlf merge=union
+*.sql    text
+*.pdf    binary
+*.png    binary
